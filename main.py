@@ -4,6 +4,7 @@ def main():
     with open("practice.md") as f:
         contents = f.read()
     line = 1
+    print("These images have no descriptions:")
     for split in contents.splitlines():
         if "![" in split:
             start = split.find("![")
