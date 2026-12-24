@@ -1,5 +1,10 @@
 def main():
-    print("Hello from alt-text-finder!")
+    with open("practice.md") as f:
+        contents = f.read()
+    line = 1
+    for split in contents.splitlines():
+        print(f"{line}: {split}")
+        line += 1
 
 
 if __name__ == "__main__":
