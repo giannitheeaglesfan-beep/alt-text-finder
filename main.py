@@ -1,5 +1,4 @@
-from ast import While
-
+from image import Image
 
 def main():
     with open("practice.md") as f:
@@ -7,11 +6,16 @@ def main():
     line = 1
     for split in contents.splitlines():
         if "![" in split:
-            print(f"{line}: {split}")
             start = split.find("![")
             while start != -1:
                 end = split.find("]", start)
-                print(split[start + 2:end])
+                descr = split[start + 2:end]
+                nameStart = split.find("(", end)
+                nameEnd = split.find(")", nameStart)
+                name = split[nameStart + 1:nameEnd]
+                image = Image("practice.md", line, name, descr)
+                if descr == "":
+                    print(image)
                 start = split.find("![", end)
 
         line += 1
