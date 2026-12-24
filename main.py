@@ -3,7 +3,8 @@ def main():
         contents = f.read()
     line = 1
     for split in contents.splitlines():
-        print(f"{line}: {split}")
+        if "![" in split:
+            print(f"{line}: {split}")
         line += 1
 
 
